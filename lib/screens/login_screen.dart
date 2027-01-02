@@ -90,14 +90,6 @@ class _LoginScreenState extends State<LoginScreen> {
     }
   }
 
-  Future<void> _dienTaiKhoanMau() async {
-    setState(() {
-      _idController.text = 'emilys';
-      _passController.text = 'emilyspass';
-    });
-    await _dangNhap();
-  }
-
   void _moGoiY() {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
@@ -364,15 +356,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 48,
-                child: OutlinedButton.icon(
-                  onPressed: _isLoading ? null : _dienTaiKhoanMau,
-                  icon: const Icon(Icons.login_rounded, size: 18),
-                  label: const Text('Vào nhanh bằng tài khoản mẫu'),
                 ),
               ),
             ],

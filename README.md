@@ -20,7 +20,6 @@
    - Mở biểu tượng **MossHome** trên màn hình chính và đăng nhập bằng tài khoản mẫu:
      - **Tên đăng nhập:** `emilys`
      - **Mật khẩu:** `emilyspass`
-     - *(Hoặc bấm nút **"Vào nhanh bằng tài khoản mẫu"** ngay trên màn hình Đăng nhập).*
 
 > **Lưu ý khi cập nhật phiên bản mới (vd: từ `v1.0.0` lên `v1.0.1`):**
 > Do file APK được đóng gói tự động bằng khóa ký debug trên GitHub Actions, vui lòng **gỡ bản MossHome cũ trước khi cài bản mới** để tránh lỗi xung đột chữ ký Android (*"Ứng dụng chưa được cài đặt"*).
@@ -41,7 +40,7 @@
   - Slide nhiều hình ảnh, thương hiệu (`brand`), tình trạng tồn kho (`stock`), vận chuyển (`shippingInformation`), bảo hành (`warrantyInformation`), đổi trả (`returnPolicy`) và **Đánh giá khách hàng** (`reviews`).
 - **Yêu thích, Giỏ hàng & Theo dõi Đơn hàng:**
   - Thả tim đồng bộ toàn ứng dụng sang tab **Yêu thích**.
-  - Giỏ hàng tính tự động phí vận chuyển (miễn phí từ `$50`), vuốt để xóa, form đặt hàng COD / Chuyển khoản.
+  - Hiển thị giá quy đổi sang **VNĐ (`₫`)**, miễn phí vận chuyển cho mọi đơn hàng, vuốt để xóa, form đặt hàng COD / Chuyển khoản.
   - Theo dõi **Đơn hàng của tôi** lọc theo trạng thái (*Đang xử lý / Đang giao / Hoàn thành*).
 - **Tùy chỉnh giao diện & Lưu cục bộ (`SharedPreferences`):**
   - Hỗ trợ **Chế độ tối (Dark Mode)** và điều chỉnh **Cỡ chữ**.
@@ -109,6 +108,21 @@ lib/
     ├── account_screen.dart       # Màn hình Tài khoản & Cài đặt
     └── orders_screen.dart        # Màn hình Đơn hàng của tôi
 ```
+
+---
+
+## Quy tắc cập nhật phiên bản mới
+
+| Mức độ thay đổi | Tag Git | `version` trong `pubspec.yaml` |
+| --- | --- | --- |
+| Sửa lỗi nhỏ, chỉnh UI (màu, chữ, khoảng cách) | `v1.0.1`, `v1.0.2` | `1.0.1+2` *(số sau `+` tăng thêm 1 mỗi lần build APK)* |
+| Thêm tính năng mới, nâng cấp màn hình | `v1.1.0`, `v1.2.0` | `1.1.0+2` |
+| Đổi giao diện hoặc kiến trúc lớn | `v2.0.0` | `2.0.0+3` |
+
+**Quy trình 3 bước khi phát hành bản mới:**
+1. Sửa code, test ổn định rồi tăng `version:` trong `pubspec.yaml` cho khớp.
+2. Đẩy code lên nhánh `main` (`git add .` → `git commit` → `git push`). *(Chưa đẩy tag thì GitHub chỉ lưu code, không chạy build).*
+3. Chốt phát hành thì đẩy tag mới (`git tag v1.1.0` → `git push origin v1.1.0`) để GitHub Actions tự build APK và cập nhật link `releases/latest`.
 
 ---
 

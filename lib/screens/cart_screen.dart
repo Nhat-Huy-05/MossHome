@@ -11,8 +11,6 @@ class CartScreen extends StatelessWidget {
   const CartScreen({super.key, this.onBackToHome});
 
   final VoidCallback? onBackToHome;
-  static const double _freeShippingThreshold = 50.0;
-  static const double _shippingFee = 5.0;
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +24,7 @@ class CartScreen extends StatelessWidget {
           0.0,
           (sum, entry) => sum + entry.key.price * entry.value,
         );
-        final shippingFee = subtotal >= _freeShippingThreshold
-            ? 0.0
-            : _shippingFee;
-        final remainingForFreeShip = (_freeShippingThreshold - subtotal).clamp(
-          0.0,
-          _freeShippingThreshold,
-        );
-        final total = subtotal + shippingFee;
+        final total = subtotal;
 
         return Scaffold(
           appBar: AppBar(
@@ -113,18 +104,14 @@ class CartScreen extends StatelessWidget {
                         child: Row(
                           children: [
                             Icon(
-                              remainingForFreeShip == 0
-                                  ? Icons.check_circle_outline_rounded
-                                  : Icons.local_shipping_outlined,
+                              Icons.local_shipping_outlined,
                               size: 18,
                               color: scheme.primary,
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Text(
-                                remainingForFreeShip == 0
-                                    ? 'Đơn hàng của bạn được miễn phí vận chuyển!'
-                                    : 'Mua thêm ${formatPrice(remainingForFreeShip)} để được miễn phí vận chuyển.',
+                                'Miễn phí vận chuyển cho mọi đơn hàng!',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
@@ -275,11 +262,9 @@ class CartScreen extends StatelessWidget {
                                 value: formatPrice(subtotal),
                               ),
                               const SizedBox(height: 6),
-                              _SummaryRow(
+                              const _SummaryRow(
                                 label: 'Phí vận chuyển',
-                                value: shippingFee == 0
-                                    ? 'Miễn phí'
-                                    : formatPrice(shippingFee),
+                                value: 'Miễn phí',
                               ),
                               const Divider(height: 20),
                               _SummaryRow(

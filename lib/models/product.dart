@@ -129,8 +129,23 @@ class Product {
   int get hashCode => id.hashCode;
 }
 
-/// Định dạng giá USD chuẩn từ DummyJSON (vd: 59.99 -> $59.99)
-String formatPrice(num v) => '\$${v.toStringAsFixed(2)}';
+/// Tỷ giá quy đổi USD -> VNĐ dùng để hiển thị giá từ DummyJSON.
+const int usdToVndRate = 25000;
+
+/// Quy đổi giá USD từ DummyJSON sang tiền Việt (làm tròn đến hàng nghìn, vd: 200.000 ₫).
+String formatPrice(num usd) {
+  final vnd = ((usd * usdToVndRate) / 1000).round() * 1000;
+  final digits = vnd.abs().toString();
+  final buffer = StringBuffer();
+  for (var i = 0; i < digits.length; i++) {
+    final posFromRight = digits.length - i;
+    if (i > 0 && posFromRight % 3 == 0) {
+      buffer.write('.');
+    }
+    buffer.write(digits[i]);
+  }
+  return vnd < 0 ? '-$buffer ₫' : '$buffer ₫';
+}
 
 /// Danh mục chủ đề Nhà cửa & Đời sống (Home & Living) trên DummyJSON.
 const Map<String, String> homeCategoryLabels = {

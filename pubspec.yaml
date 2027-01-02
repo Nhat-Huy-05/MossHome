@@ -1,7 +1,7 @@
 name: moss_home
 description: "MossHome - Ứng dụng mua sắm Nhà cửa & Đời sống (Nội thất, Trang trí & Gia dụng nhà bếp)."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.9.0
